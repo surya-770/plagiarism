@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-powered plagiarism detection and AI-generated content analysis tool for educators. Analyze student submissions instantly.">
+    <meta name="keywords" content="plagiarism detection, AI content detection, academic integrity, educator tools">
+    <meta name="author" content="AI Academic Integrity Tool">
+    <title>AcademiGuard — Plagiarism & AI Content Detector</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                        <path d="M2 17l10 5 10-5" />
+                        <path d="M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">AcademiGuard</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="#" class="nav-link active" data-section="dashboard" id="nav-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="plagiarism" id="nav-plagiarism">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                    <span>Plagiarism Check</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="ai-detect" id="nav-ai-detect">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                    <span>AI Detection</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="history" id="nav-history">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    <span>History</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="version-badge">v1.0 Prototype</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <div class="topbar-actions">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>System Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="content-section active" id="section-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-total-scans">
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="total-scans">0</span>
+                        <span class="stat-label">Total Scans</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-plagiarism-flags">
+                    <div class="stat-icon red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="plagiarism-flags">0</span>
+                        <span class="stat-label">Plagiarism Flags</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-ai-flags">
+                    <div class="stat-icon purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                            <line x1="9" y1="9" x2="9.01" y2="9" />
+                            <line x1="15" y1="9" x2="15.01" y2="9" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="ai-flags">0</span>
+                        <span class="stat-label">AI Content Flags</span>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-clean-submissions">
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="clean-submissions">0</span>
+                        <span class="stat-label">Clean Submissions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card quick-actions-card">
+                    <h2 class="card-title">Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="action-btn" id="quick-plagiarism-btn" onclick="navigateTo('plagiarism')">
+                            <div class="action-icon blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                            </div>
+                            <span>Check Plagiarism</span>
+                            <p class="action-desc">Analyze a document for plagiarism indicators</p>
+                        </button>
+                        <button class="action-btn" id="quick-ai-detect-btn" onclick="navigateTo('ai-detect')">
+                            <div class="action-icon purple">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 6v6l4 2" />
+                                </svg>
+                            </div>
+                            <span>Detect AI Content</span>
+                            <p class="action-desc">Analyze text for AI-generated patterns</p>
+                        </button>
+                    </div>
+                </div>
+                <div class="card recent-activity-card">
+                    <h2 class="card-title">Recent Activity</h2>
+                    <div class="activity-list" id="activity-list">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                class="empty-icon">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg>
+                            <p>No recent scans. Start by running a plagiarism check or AI detection analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plagiarism Check Section -->
+        <section class="content-section" id="section-plagiarism">
+            <div class="section-header">
+                <h2>Plagiarism Detection</h2>
+                <p class="section-desc">Upload or paste a document to analyze for plagiarism patterns, or compare
+                    against previously scanned documents.</p>
+            </div>
+            <div class="card input-card full-width">
+                <h3 class="card-subtitle">Document to Analyze</h3>
+                <div class="upload-zone" id="upload-zone-plag">
+                    <div class="upload-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            class="upload-icon">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <p>Drag & drop a file or click to upload</p>
+                        <span class="upload-hint">Supports .txt files</span>
+                    </div>
+                    <input type="file" id="file-input-plag" accept=".txt" hidden>
+                </div>
+                <div class="divider-text">or paste text below</div>
+                <textarea class="text-input" id="text-input-plag" placeholder="Paste your document text here..."
+                    rows="10"></textarea>
+            </div>
+            <div class="action-bar action-bar-multi">
+                <button class="primary-btn" id="run-plagiarism-btn" onclick="runSingleDocAnalysis()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    Analyze Document
+                </button>
+                <button class="primary-btn history-compare-btn" id="compare-history-btn" onclick="compareWithHistory()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    Compare with History
+                </button>
+            </div>
+
+            <!-- Single Doc Analysis Results -->
+            <div class="results-container hidden" id="plagiarism-results">
+                <div class="results-header">
+                    <h2>Plagiarism Analysis Report</h2>
+                    <button class="secondary-btn" id="export-plagiarism-btn" onclick="exportReport('plagiarism')">Export
+                        Report</button>
+                </div>
+                <div class="score-cards-row">
+                    <div class="score-card">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 120 120" id="plag-gauge">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                                <circle class="gauge-fill" cx="60" cy="60" r="50" id="plag-gauge-fill" />
+                            </svg>
+                            <div class="gauge-label">
+                                <span class="gauge-value" id="plag-score">0%</span>
+                                <span class="gauge-text">PLAGIARISM RISK</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-card">
+                        <div class="metric-stack">
+                            <div class="metric-item">
+                                <span class="metric-label">Flagged Sections</span>
+                                <span class="metric-value" id="plag-flagged-count">0</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Common Phrases Found</span>
+                                <span class="metric-value" id="plag-common-count">0</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Style Consistency</span>
+                                <span class="metric-value" id="plag-style-score">—</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Vocabulary Jumps</span>
+                                <span class="metric-value" id="plag-vocab-jumps">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-card verdict-card" id="plagiarism-verdict-card">
+                        <div class="verdict-content">
+                            <div class="verdict-icon" id="plagiarism-verdict-icon"></div>
+                            <span class="verdict-label" id="plagiarism-verdict">—</span>
+                            <span class="verdict-detail" id="plagiarism-verdict-detail"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Summary -->
+                <div class="card executive-summary-card" id="plag-executive-summary">
+                    <h3 class="card-subtitle">📋 Executive Summary</h3>
+                    <div class="executive-summary" id="plag-summary-text"></div>
+                </div>
+
+                <!-- Heuristic Breakdown -->
+                <div class="metrics-detail-grid" id="plag-breakdown">
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Common Phrases</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="plag-common-bar"></div>
+                        </div>
+                        <p class="metric-explanation">Detects overused academic phrases often found in copied content.
+                        </p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Style Shifts</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="plag-style-bar"></div>
+                        </div>
+                        <p class="metric-explanation">Detects sudden changes in writing complexity that may indicate
+                            mixed sources.</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Repetitive Patterns</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="plag-repetitive-bar"></div>
+                        </div>
+                        <p class="metric-explanation">Identifies formulaic sentence starters repeated throughout the
+                            document.</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Generic Content</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="plag-generic-bar"></div>
+                        </div>
+                        <p class="metric-explanation">Flags vague, filler language that may indicate low-effort or
+                            copied text.</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Sentence Uniformity</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="plag-uniformity-bar"></div>
+                        </div>
+                        <p class="metric-explanation">Suspiciously uniform sentence lengths may indicate generated or
+                            pasted content.</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Vocabulary Jumps</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="plag-vocabjump-bar"></div>
+                        </div>
+                        <p class="metric-explanation">Detects sudden shifts in vocabulary sophistication indicating
+                            mixed authorship.</p>
+                    </div>
+                </div>
+
+                <div class="card explanation-card">
+                    <h3 class="card-subtitle">Flagged Sections & Reasons</h3>
+                    <div id="plag-flagged-sections"></div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-subtitle">Document with Highlights</h3>
+                    <div class="highlighted-text" id="plag-highlighted-text"></div>
+                    <div class="highlight-legend">
+                        <span class="legend-item"><span class="legend-dot human"></span> Original</span>
+                        <span class="legend-item"><span class="legend-dot mixed"></span> Suspicious</span>
+                        <span class="legend-item"><span class="legend-dot ai"></span> Likely Plagiarized</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Comparison Results -->
+            <div class="results-container hidden" id="history-comparison-results">
+                <div class="results-header">
+                    <h2>History Comparison Results</h2>
+                    <button class="secondary-btn" onclick="exportReport('history')">Export Report</button>
+                </div>
+                <div class="history-summary-banner" id="history-summary-banner"></div>
+                <div id="history-comparison-content"></div>
+            </div>
+        </section>
+
+        <!-- AI Detection Section -->
+        <section class="content-section" id="section-ai-detect">
+            <div class="section-header">
+                <h2>AI-Generated Content Detection</h2>
+                <p class="section-desc">Analyze text for patterns consistent with AI-generated content using statistical
+                    heuristics.</p>
+            </div>
+            <div class="card input-card full-width">
+                <h3 class="card-subtitle">Text to Analyze</h3>
+                <div class="upload-zone" id="upload-zone-ai">
+                    <div class="upload-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            class="upload-icon">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <p>Drag & drop a file or click to upload</p>
+                        <span class="upload-hint">Supports .txt files</span>
+                    </div>
+                    <input type="file" id="file-input-ai" accept=".txt" hidden>
+                </div>
+                <div class="divider-text">or paste text below</div>
+                <textarea class="text-input" id="text-input-ai"
+                    placeholder="Paste the text you want to analyze for AI generation patterns..." rows="10"></textarea>
+            </div>
+            <div class="action-bar">
+                <button class="primary-btn" id="run-ai-detect-btn" onclick="runAIDetection()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                    Analyze for AI Content
+                </button>
+            </div>
+
+            <!-- AI Detection Results -->
+            <div class="results-container hidden" id="ai-results">
+                <div class="results-header">
+                    <h2>AI Detection Results</h2>
+                    <button class="secondary-btn" id="export-ai-btn" onclick="exportReport('ai')">Export Report</button>
+                </div>
+                <div class="score-cards-row">
+                    <div class="score-card">
+                        <div class="gauge-container">
+                            <svg class="gauge" viewBox="0 0 120 120" id="ai-gauge">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50" />
+                                <circle class="gauge-fill" cx="60" cy="60" r="50" id="ai-gauge-fill" />
+                            </svg>
+                            <div class="gauge-label">
+                                <span class="gauge-value" id="ai-score">0%</span>
+                                <span class="gauge-text">AI Probability</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-card">
+                        <div class="metric-stack">
+                            <div class="metric-item">
+                                <span class="metric-label">Perplexity Score</span>
+                                <span class="metric-value" id="perplexity-score">—</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Burstiness Score</span>
+                                <span class="metric-value" id="burstiness-score">—</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Vocabulary Richness</span>
+                                <span class="metric-value" id="vocab-richness">—</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-card verdict-card" id="ai-verdict-card">
+                        <div class="verdict-content">
+                            <div class="verdict-icon" id="ai-verdict-icon"></div>
+                            <span class="verdict-label" id="ai-verdict">—</span>
+                            <span class="verdict-detail" id="ai-verdict-detail"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-detail-grid">
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Perplexity Analysis</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="perplexity-bar"></div>
+                        </div>
+                        <p class="metric-explanation" id="perplexity-explanation">Measures how predictable the word
+                            choices are. AI text tends to have lower perplexity (more predictable).</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Burstiness Analysis</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="burstiness-bar"></div>
+                        </div>
+                        <p class="metric-explanation" id="burstiness-explanation">Measures variation in sentence
+                            structure. Human writing tends to be more "bursty" with varied sentence lengths.</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Vocabulary Diversity</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="vocab-bar"></div>
+                        </div>
+                        <p class="metric-explanation" id="vocab-explanation">Type-token ratio measuring vocabulary
+                            richness. AI text often uses a narrower range of vocabulary.</p>
+                    </div>
+                    <div class="card metric-detail-card">
+                        <h3 class="card-subtitle">Sentence Uniformity</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="uniformity-bar"></div>
+                        </div>
+                        <p class="metric-explanation" id="uniformity-explanation">Measures consistency of sentence
+                            patterns. AI-generated text tends to have more uniform sentence structures.</p>
+                    </div>
+                </div>
+
+                <div class="card explanation-card">
+                    <h3 class="card-subtitle">Why This Verdict?</h3>
+                    <div id="ai-explanation-reasons"></div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-subtitle">Sentence-Level Highlighting</h3>
+                    <div class="highlighted-text" id="ai-highlighted-text"></div>
+                    <div class="highlight-legend">
+                        <span class="legend-item"><span class="legend-dot human"></span> Likely Human</span>
+                        <span class="legend-item"><span class="legend-dot mixed"></span> Uncertain</span>
+                        <span class="legend-item"><span class="legend-dot ai"></span> Likely AI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="content-section" id="section-history">
+            <div class="section-header">
+                <h2>Scan History</h2>
+                <p class="section-desc">Review your past scans and their results.</p>
+            </div>
+            <div class="card">
+                <div class="history-table-wrapper">
+                    <table class="history-table" id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Result</th>
+                                <th>Score</th>
+                                <th>Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="history-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            class="empty-icon">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                        <p>No scan history yet. Run an analysis to see results here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <p class="loading-text" id="loading-text">Analyzing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
